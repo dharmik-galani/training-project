@@ -97,7 +97,7 @@ export function AppShell({
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-full border-4 border-blue-600 border-t-transparent animate-spin" />
+          <div className="w-10 h-10 rounded-full border-4 border-[#16325b] border-t-transparent animate-spin" />
           <p className="text-sm font-medium text-[var(--text-secondary)]">
             Loading ALGOX Skill Intelligence Workspace...
           </p>
@@ -119,7 +119,7 @@ export function AppShell({
           </p>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#16325b] text-white text-sm font-semibold hover:bg-[#1e4278]"
           >
             Return to Dashboard
           </Link>
@@ -161,16 +161,16 @@ export function AppShell({
 
   return (
     <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Executive Corporate Navy Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-68 shrink-0 bg-[#071426] text-slate-200 border-r border-slate-800/90 px-4 py-5 justify-between sticky top-0 h-screen">
+      {/* Light Corporate Sidebar */}
+      <aside className="hidden lg:flex lg:flex-col w-68 shrink-0 bg-[var(--bg-card)] border-r border-[var(--border-subtle)] px-4 py-5 justify-between sticky top-0 h-screen">
         <div className="space-y-6 overflow-y-auto pr-1">
           <Link href="/dashboard" className="flex items-center gap-3 px-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold algox-bevel-badge">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#16325b] to-[#1d4ed8] flex items-center justify-center text-white font-bold algox-bevel-badge">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-lg tracking-tight leading-none text-white">ALGOX</div>
-              <div className="text-[10px] font-semibold uppercase tracking-widest text-cyan-300 mt-1">
+              <div className="font-bold text-lg tracking-tight leading-none">ALGOX</div>
+              <div className="text-[10px] font-semibold uppercase tracking-widest text-[var(--text-secondary)] mt-1">
                 Skill Intelligence
               </div>
             </div>
@@ -194,8 +194,8 @@ export function AppShell({
                         href={item.href}
                         className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                           active
-                            ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-600/30"
-                            : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                            ? "bg-[#eef4ff] dark:bg-blue-950/60 text-[#1d4ed8] dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 shadow-2xs font-semibold"
+                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                         }`}
                       >
                         <Icon className="w-4 h-4 shrink-0" />
@@ -209,19 +209,19 @@ export function AppShell({
           </nav>
         </div>
 
-        <div className="pt-4 space-y-3 border-t border-white/10">
-          <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-            <div className="flex items-center gap-2 text-cyan-300 font-semibold text-xs mb-1">
+        <div className="pt-4 space-y-3 border-t border-[var(--border-subtle)]">
+          <div className="rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-4">
+            <div className="flex items-center gap-2 text-[#16325b] dark:text-blue-300 font-semibold text-xs mb-1">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Continuous Growth</span>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
               Re-evaluate competencies after each module to track verified gap reduction.
             </p>
           </div>
           <Link
             href="/"
-            className="block text-center text-xs font-medium text-slate-400 hover:text-cyan-300 transition"
+            className="block text-center text-xs font-medium text-[var(--text-secondary)] hover:text-[#1d4ed8] transition"
           >
             View Public Overview
           </Link>
@@ -232,16 +232,16 @@ export function AppShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-72 max-w-[85vw] bg-[#071426] text-slate-200 h-full p-5 flex flex-col justify-between z-10 overflow-y-auto">
+          <aside className="relative w-72 max-w-[85vw] bg-[var(--bg-card)] text-[var(--text-primary)] h-full p-5 flex flex-col justify-between z-10 overflow-y-auto border-r border-[var(--border-subtle)]">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-bold text-lg text-white">ALGOX</span>
+                <span className="font-bold text-lg">ALGOX</span>
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-white/10 text-white"
+                  className="p-1.5 rounded-lg hover:bg-[var(--bg-subtle)]"
                   aria-label="Close navigation"
                 >
                   <X className="w-5 h-5" />
@@ -258,8 +258,8 @@ export function AppShell({
                       onClick={() => setMobileOpen(false)}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${
                         active
-                          ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white"
-                          : "text-slate-300 hover:bg-white/10"
+                          ? "bg-[#eef4ff] text-[#1d4ed8] font-semibold"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -292,14 +292,14 @@ export function AppShell({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search courses, skills, or iGOT/NSSTA modules..."
-                className="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-[var(--bg-subtle)] border border-transparent focus:border-blue-600 focus:bg-[var(--bg-card)] outline-none transition"
+                className="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-[var(--bg-subtle)] border border-transparent focus:border-[#1d4ed8] focus:bg-[var(--bg-card)] outline-none transition"
               />
             </form>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
             {user.is_demo_account && (
-              <span className="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 border border-amber-200/70">
+              <span className="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 border border-amber-200/80">
                 Demo Mode ({user.role_name})
               </span>
             )}
@@ -376,7 +376,7 @@ export function AppShell({
               href="/profile"
               className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-xl hover:bg-[var(--bg-subtle)] transition"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0d2344] to-blue-600 text-white text-xs font-bold flex items-center justify-center shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#16325b] to-[#1d4ed8] text-white text-xs font-bold flex items-center justify-center shadow-xs">
                 {initials}
               </div>
               <div className="hidden sm:block text-left">

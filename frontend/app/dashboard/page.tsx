@@ -175,18 +175,18 @@ export default function DashboardPage() {
             })}
           </div>
 
-          {/* Executive Corporate Telemetry Banner: "Your Skill Gap" */}
-          <div className="algox-executive-panel rounded-3xl p-6 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          {/* Light Corporate Telemetry Banner: "Your Skill Gap" */}
+          <div className="algox-executive-panel rounded-3xl p-6 text-[var(--text-primary)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-3 flex-1">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#1d4ed8] border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800">
                   Skill Gap Overview
                 </span>
-                <span className="text-xs text-slate-300">
+                <span className="text-xs text-[var(--text-secondary)]">
                   Based on your current skills and {data.officer.designation} targets
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-white">Your Priority Skill Gaps</h2>
+              <h2 className="text-xl font-bold">Your Priority Skill Gaps</h2>
               <div className="flex flex-wrap gap-2">
                 {data.skill_gaps.slice(0, 6).map((gap: any) => {
                   const isHigh = gap.priority === "High";
@@ -195,12 +195,12 @@ export default function DashboardPage() {
                     <Link
                       key={gap.id}
                       href="/skills"
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border bg-white/[0.06] backdrop-blur-md transition hover:scale-[1.03] ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border bg-[var(--bg-card)] shadow-2xs transition hover:scale-[1.02] ${
                         isHigh
-                          ? "border-orange-400/50 text-orange-200"
+                          ? "border-orange-200 text-orange-700 dark:border-orange-800 dark:text-orange-300"
                           : isMed
-                          ? "border-amber-400/50 text-amber-200"
-                          : "border-emerald-400/50 text-emerald-200"
+                          ? "border-amber-200 text-amber-700 dark:border-amber-800 dark:text-amber-300"
+                          : "border-emerald-200 text-emerald-700 dark:border-emerald-800 dark:text-emerald-300"
                       }`}
                     >
                       <span>{gap.competency_name}</span>
@@ -213,17 +213,17 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-4 bg-white/[0.06] rounded-2xl p-4 border border-white/15 shrink-0 max-w-xs backdrop-blur-md">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center shrink-0 algox-bevel-badge">
+            <div className="flex items-center gap-4 bg-[var(--bg-card)] rounded-2xl p-4 border border-[var(--border-subtle)] shadow-sm shrink-0 max-w-xs">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#16325b] to-[#1d4ed8] text-white flex items-center justify-center shrink-0 algox-bevel-badge">
                 <Target className="w-7 h-7" />
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-200 leading-snug">
+                <p className="text-xs font-medium text-[var(--text-secondary)] leading-snug">
                   Fill these skill gaps with recommended iGOT &amp; NSSTA courses and become role-ready!
                 </p>
                 <Link
                   href="/skills"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 mt-1.5 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#1d4ed8] dark:text-blue-400 mt-1.5 hover:underline"
                 >
                   <span>Inspect Full Gap Matrix</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -393,8 +393,8 @@ export default function DashboardPage() {
                       <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                       <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
                       <Tooltip />
-                      <Bar dataKey="Current" fill="#2563eb" radius={[6, 6, 0, 0]} />
-                      <Bar dataKey="Required" fill="#0ea5e9" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="Current" fill="#1d4ed8" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="Required" fill="#94a3b8" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -489,17 +489,17 @@ export default function DashboardPage() {
               </div>
 
               {/* AI Mentor Quick Access & Future Skill Preview */}
-              <div className="rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white p-5 space-y-3 shadow-md">
-                <div className="flex items-center gap-2">
+              <div className="algox-executive-panel rounded-2xl p-5 space-y-3">
+                <div className="flex items-center gap-2 text-[#16325b] dark:text-blue-300">
                   <Bot className="w-5 h-5" />
                   <span className="font-bold text-sm">ALGOX AI Mentor</span>
                 </div>
-                <p className="text-xs text-purple-100 leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   Need help with survey sampling, Python data cleaning, or explaining your skill gap?
                 </p>
                 <Link
                   href="/ai-mentor"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-purple-700 text-xs font-bold hover:bg-purple-50 transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#16325b] text-white text-xs font-bold hover:bg-[#1e4278] transition"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Open AI Mentor</span>

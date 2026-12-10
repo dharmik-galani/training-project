@@ -42,59 +42,59 @@ export function SkillIntelligenceScene({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, compact ? 5.9 : 5.4);
+    camera.position.set(0, 0.12, compact ? 5.9 : 5.4);
 
-    // Corporate lighting rig
-    const ambient = new THREE.AmbientLight(0xdbeafe, 0.9);
+    // Clean light studio corporate lighting
+    const ambient = new THREE.AmbientLight(0xffffff, 1.35);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0x60a5fa, 2.2);
-    keyLight.position.set(4, 5, 5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
+    keyLight.position.set(4, 6, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.8);
-    rimLight.position.set(-5, -3, 3);
-    scene.add(rimLight);
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 1.4);
+    fillLight.position.set(-5, -2, 4);
+    scene.add(fillLight);
 
-    const accentLight = new THREE.PointLight(0x818cf8, 2.5, 14);
-    accentLight.position.set(0, 2.5, 2.5);
-    scene.add(accentLight);
+    const rimLight = new THREE.PointLight(0x93c5fd, 1.1, 16);
+    rimLight.position.set(0, 3, -3);
+    scene.add(rimLight);
 
     // Root 3D group for pointer parallax
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // 1. Inner faceted executive core
+    // 1. Inner light ceramic/slate faceted corporate core
     const coreGeo = new THREE.IcosahedronGeometry(1.12, 1);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x0f2b52,
-      emissive: 0x1d4ed8,
-      emissiveIntensity: 0.38,
-      metalness: 0.72,
-      roughness: 0.25,
+      color: 0xdce7f7,
+      emissive: 0x2563eb,
+      emissiveIntensity: 0.08,
+      metalness: 0.28,
+      roughness: 0.34,
       flatShading: true,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.96,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     rootGroup.add(coreMesh);
 
-    // 2. Outer crisp geodesic wireframe lattice
+    // 2. Outer subtle slate geodesic wireframe lattice
     const wireGeo = new THREE.IcosahedronGeometry(1.42, 1);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x3b6598,
       wireframe: true,
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.25,
     });
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
     rootGroup.add(wireMesh);
 
-    // 3. Three corporate competency orbital rings
+    // 3. Three subtle corporate orbital rings (muted steel-blue & slate)
     const ringConfigs = [
-      { radius: 1.85, tube: 0.014, color: 0x38bdf8, rx: 1.18, ry: 0.35, opacity: 0.65 },
-      { radius: 2.15, tube: 0.011, color: 0x60a5fa, rx: -0.95, ry: 0.85, opacity: 0.45 },
-      { radius: 2.42, tube: 0.01, color: 0x818cf8, rx: 0.42, ry: -1.1, opacity: 0.35 },
+      { radius: 1.85, tube: 0.015, color: 0x1d4ed8, rx: 1.18, ry: 0.35, opacity: 0.42 },
+      { radius: 2.15, tube: 0.012, color: 0x475569, rx: -0.95, ry: 0.85, opacity: 0.32 },
+      { radius: 2.42, tube: 0.01, color: 0x64748b, rx: 0.42, ry: -1.1, opacity: 0.28 },
     ];
     const rings: THREE.Mesh[] = [];
     const ringGeos: THREE.TorusGeometry[] = [];
@@ -117,11 +117,11 @@ export function SkillIntelligenceScene({
 
     // 4. Competency network nodes & subtle edge connections
     const nodePositions: THREE.Vector3[] = [];
-    const nodeGeo = new THREE.SphereGeometry(0.055, 14, 14);
-    const nodeMatBlue = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-    const nodeMatIndigo = new THREE.MeshBasicMaterial({ color: 0xa5b4fc });
-    const nodeMatEmerald = new THREE.MeshBasicMaterial({ color: 0x34d399 });
-    const nodeMats = [nodeMatBlue, nodeMatIndigo, nodeMatEmerald];
+    const nodeGeo = new THREE.SphereGeometry(0.058, 14, 14);
+    const nodeMatNavy = new THREE.MeshStandardMaterial({ color: 0x16325b, roughness: 0.3 });
+    const nodeMatCobalt = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.3 });
+    const nodeMatSage = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.35 });
+    const nodeMats = [nodeMatNavy, nodeMatCobalt, nodeMatSage];
 
     const nodeCount = 18;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -159,9 +159,9 @@ export function SkillIntelligenceScene({
     const lineGeo = new THREE.BufferGeometry();
     lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(lineCoords, 3));
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0x60a5fa,
+      color: 0x64748b,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.32,
     });
     const networkLines = new THREE.LineSegments(lineGeo, lineMat);
     rootGroup.add(networkLines);
@@ -202,14 +202,14 @@ export function SkillIntelligenceScene({
       pointer.x += (pointer.targetX - pointer.x) * 0.06;
       pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
-      rootGroup.rotation.y = elapsed * 0.16 + pointer.x;
-      rootGroup.rotation.x = Math.sin(elapsed * 0.25) * 0.08 + pointer.y;
+      rootGroup.rotation.y = elapsed * 0.15 + pointer.x;
+      rootGroup.rotation.x = Math.sin(elapsed * 0.25) * 0.07 + pointer.y;
 
-      coreMesh.rotation.y = -elapsed * 0.12;
-      wireMesh.rotation.y = elapsed * 0.08;
-      if (rings[0]) rings[0].rotation.z = elapsed * 0.22;
-      if (rings[1]) rings[1].rotation.z = -elapsed * 0.16;
-      if (rings[2]) rings[2].rotation.z = elapsed * 0.11;
+      coreMesh.rotation.y = -elapsed * 0.1;
+      wireMesh.rotation.y = elapsed * 0.07;
+      if (rings[0]) rings[0].rotation.z = elapsed * 0.18;
+      if (rings[1]) rings[1].rotation.z = -elapsed * 0.14;
+      if (rings[2]) rings[2].rotation.z = elapsed * 0.1;
 
       renderer?.render(scene, camera);
       rafId = window.requestAnimationFrame(animate);
@@ -238,10 +238,10 @@ export function SkillIntelligenceScene({
   if (webglFallback) {
     return (
       <div
-        className={`flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#0b1f3b] to-[#132c52] border border-blue-500/20 ${className}`}
+        className={`flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#f4f7fc] to-[#e4ecf8] border border-slate-200 ${className}`}
       >
-        <div className="w-36 h-36 rounded-full border-2 border-cyan-400/40 flex items-center justify-center shadow-[0_0_50px_rgba(56,189,248,0.25)]">
-          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 opacity-80" />
+        <div className="w-36 h-36 rounded-full border-2 border-slate-300 flex items-center justify-center shadow-lg">
+          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#16325b] to-[#2563eb] opacity-85" />
         </div>
       </div>
     );

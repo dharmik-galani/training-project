@@ -49,7 +49,7 @@ export function MobileQrButton({ compact = false }: { compact?: boolean }) {
         className={
           compact
             ? "p-2 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)] transition"
-            : "px-3 py-2 text-xs font-semibold rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition inline-flex items-center gap-1.5"
+            : "px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0f233e] border border-slate-200 transition inline-flex items-center gap-1.5"
         }
         title="Open QR Code for mobile/tablet access"
         aria-label="Open Mobile QR Code"

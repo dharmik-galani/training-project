@@ -54,7 +54,7 @@ export function TiltCard3D({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: glare.opacity,
-          background: `radial-gradient(360px circle at ${glare.x}% ${glare.y}%, rgba(37, 99, 235, 0.08), transparent 65%)`,
+          background: `radial-gradient(360px circle at ${glare.x}% ${glare.y}%, rgba(22, 50, 91, 0.045), transparent 65%)`,
         }}
       />
       {children}
