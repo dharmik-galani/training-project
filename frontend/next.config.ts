@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async rewrites() {
+    if (process.env.VERCEL && !process.env.BACKEND_URL) {
+      return [];
+    }
     const backendUrl = (process.env.BACKEND_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
     return [
       {
