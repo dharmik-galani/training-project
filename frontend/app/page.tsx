@@ -31,6 +31,7 @@ import {
   Users,
 } from "lucide-react";
 import { TiltCard3D } from "@/components/ui/TiltCard3D";
+import { MobileQrButton } from "@/components/ui/MobileQrModal";
 
 const SkillIntelligenceScene = dynamic(
   () =>
@@ -86,6 +87,7 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <MobileQrButton />
             <Link
               href="/login"
               className="px-4 py-2 text-xs font-semibold text-slate-200 hover:text-white transition"

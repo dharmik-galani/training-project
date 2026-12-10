@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import { MobileQrButton } from "@/components/ui/MobileQrModal";
 import { apiFetch } from "@/lib/api";
 
 interface NavItem {
@@ -302,6 +303,8 @@ export function AppShell({
                 Demo Mode ({user.role_name})
               </span>
             )}
+
+            <MobileQrButton compact />
 
             <button
               onClick={toggleDarkMode}
