@@ -29,6 +29,7 @@ import {
   YAxis,
 } from "recharts";
 import { AppShell } from "@/components/AppShell";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import { apiFetch } from "@/lib/api";
 
 export default function DashboardPage() {
@@ -158,7 +159,7 @@ export default function DashboardPage() {
             ].map((kpi) => {
               const Icon = kpi.icon;
               return (
-                <div key={kpi.label} className="algox-card rounded-2xl p-4">
+                <TiltCard3D key={kpi.label} className="algox-card algox-card-hover rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-medium text-[var(--text-secondary)]">
                       {kpi.label}
@@ -169,23 +170,23 @@ export default function DashboardPage() {
                   </div>
                   <div className="text-xl font-bold">{kpi.value}</div>
                   <div className="text-[11px] text-[var(--text-secondary)] mt-0.5">{kpi.sub}</div>
-                </div>
+                </TiltCard3D>
               );
             })}
           </div>
 
-          {/* PDF Mockup #1 Top Banner: "Your Skill Gap" */}
-          <div className="rounded-3xl bg-gradient-to-r from-[#eaf2ff] via-[#eef6ff] to-[#f3efff] dark:from-slate-900 dark:via-blue-950/40 dark:to-purple-950/40 border border-blue-200/70 dark:border-blue-900 p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          {/* Executive Corporate Telemetry Banner: "Your Skill Gap" */}
+          <div className="algox-executive-panel rounded-3xl p-6 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-3 flex-1">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
                   Skill Gap Overview
                 </span>
-                <span className="text-xs text-[var(--text-secondary)]">
+                <span className="text-xs text-slate-300">
                   Based on your current skills and {data.officer.designation} targets
                 </span>
               </div>
-              <h2 className="text-xl font-bold">Your Priority Skill Gaps</h2>
+              <h2 className="text-xl font-bold text-white">Your Priority Skill Gaps</h2>
               <div className="flex flex-wrap gap-2">
                 {data.skill_gaps.slice(0, 6).map((gap: any) => {
                   const isHigh = gap.priority === "High";
@@ -194,12 +195,12 @@ export default function DashboardPage() {
                     <Link
                       key={gap.id}
                       href="/skills"
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border bg-white/90 dark:bg-slate-900/80 transition hover:scale-[1.02] ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border bg-white/[0.06] backdrop-blur-md transition hover:scale-[1.03] ${
                         isHigh
-                          ? "border-orange-300 text-orange-700 dark:text-orange-300"
+                          ? "border-orange-400/50 text-orange-200"
                           : isMed
-                          ? "border-amber-300 text-amber-700 dark:text-amber-300"
-                          : "border-emerald-300 text-emerald-700 dark:text-emerald-300"
+                          ? "border-amber-400/50 text-amber-200"
+                          : "border-emerald-400/50 text-emerald-200"
                       }`}
                     >
                       <span>{gap.competency_name}</span>
@@ -212,17 +213,17 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-4 bg-white/85 dark:bg-slate-900/80 rounded-2xl p-4 border border-blue-100 dark:border-slate-800 shrink-0 max-w-xs">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 text-white flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-4 bg-white/[0.06] rounded-2xl p-4 border border-white/15 shrink-0 max-w-xs backdrop-blur-md">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center shrink-0 algox-bevel-badge">
                 <Target className="w-7 h-7" />
               </div>
               <div>
-                <p className="text-xs font-medium text-[var(--text-secondary)] leading-snug">
-                  Fill these skill gaps with recommended iGOT & NSSTA courses and become role-ready!
+                <p className="text-xs font-medium text-slate-200 leading-snug">
+                  Fill these skill gaps with recommended iGOT &amp; NSSTA courses and become role-ready!
                 </p>
                 <Link
                   href="/skills"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 mt-1.5 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 mt-1.5 hover:underline"
                 >
                   <span>Inspect Full Gap Matrix</span>
                   <ArrowRight className="w-3.5 h-3.5" />

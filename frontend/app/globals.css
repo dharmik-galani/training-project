@@ -1,43 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f4f7fb;
+  --bg-canvas: #f2f5fa;
   --bg-card: #ffffff;
-  --bg-subtle: #eef3fa;
-  --text-primary: #0f2942;
+  --bg-subtle: #e9eff8;
+  --text-primary: #091e3a;
   --text-secondary: #475569;
-  --border-subtle: #e2e8f0;
-  --accent-blue: #2563eb;
-  --accent-cyan: #0ea5e9;
-  --accent-purple: #7c3aed;
+  --border-subtle: rgba(15, 41, 66, 0.1);
+  --accent-blue: #1d4ed8;
+  --accent-cyan: #0284c7;
+  --accent-purple: #4f46e5;
 }
 
 .dark {
-  --bg-canvas: #0b1220;
-  --bg-card: #111b2e;
-  --bg-subtle: #18253d;
+  --bg-canvas: #081121;
+  --bg-card: #0f1b30;
+  --bg-subtle: #16243d;
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --border-subtle: #1e293b;
+  --border-subtle: rgba(148, 163, 184, 0.14);
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Corporate 3D elevated surfaces */
 .algox-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 4px 20px -4px rgba(15, 41, 66, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 6px -1px rgba(9, 30, 58, 0.05),
+    0 12px 28px -8px rgba(9, 30, 58, 0.09);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.dark .algox-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px -6px rgba(2, 6, 23, 0.55);
+}
+
+.algox-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 16px -4px rgba(9, 30, 58, 0.08),
+    0 20px 40px -12px rgba(29, 78, 216, 0.14);
+}
+
+.dark .algox-card-hover:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 36px -10px rgba(2, 6, 23, 0.75);
 }
 
 .algox-glass {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
 }
 
 .dark .algox-glass {
-  background: rgba(17, 27, 46, 0.86);
+  background: rgba(11, 22, 42, 0.88);
+}
+
+.algox-executive-panel {
+  background: linear-gradient(145deg, #071426 0%, #0d2344 55%, #112d57 100%);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 50px -15px rgba(7, 20, 38, 0.5);
+}
+
+.algox-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.algox-bevel-badge {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(9, 30, 58, 0.25),
+    0 6px 14px -3px rgba(29, 78, 216, 0.35);
 }

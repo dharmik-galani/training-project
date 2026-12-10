@@ -2,10 +2,19 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/components/AuthProvider";
+
+const SkillIntelligenceScene = dynamic(
+  () =>
+    import("@/components/three/SkillIntelligenceScene").then(
+      (mod) => mod.SkillIntelligenceScene
+    ),
+  { ssr: false }
+);
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -58,126 +67,157 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f7fb] flex items-center justify-center py-10 px-4">
-      <div className="max-w-lg w-full bg-white rounded-3xl border border-slate-200 shadow-lg p-8">
-        <Link href="/" className="inline-flex items-center gap-2 mb-6">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center">
-            <Sparkles className="w-4 h-4" />
-          </div>
-          <span className="font-bold text-lg text-[#0f2942]">ALGOX</span>
-        </Link>
-
-        <h1 className="text-2xl font-bold text-[#0f2942]">Create Your ALGOX Account</h1>
-        <p className="text-sm text-slate-600 mt-1 mb-6">
-          Start your baseline skill assessment and adaptive learning pathway.
-        </p>
-
-        {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4 text-sm">
+    <div className="min-h-screen bg-[#f2f5fa] flex items-center justify-center py-8 px-4">
+      <div className="max-w-5xl w-full grid lg:grid-cols-12 gap-7 items-stretch">
+        {/* Left 3D Corporate Onboarding Panel */}
+        <div className="lg:col-span-5 algox-executive-panel rounded-3xl p-7 text-white flex flex-col justify-between">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
-            <input
-              type="text"
-              required
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="e.g. Priya Nair"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-blue-600"
-            />
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-5">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center algox-bevel-badge">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <span className="font-bold text-lg text-white">ALGOX</span>
+            </Link>
+            <h2 className="text-xl font-bold leading-snug">
+              Onboard to India&apos;s Statistical Skill Intelligence Platform
+            </h2>
+            <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+              Map your designation competencies, complete diagnostic assessments, and receive tailored iGOT Karmayogi &amp; NSSTA learning pathways.
+            </p>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="priya.nair@example.org"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-blue-600"
-            />
+          <div className="h-52 w-full rounded-2xl bg-[#050f1e]/80 border border-blue-400/15 overflow-hidden my-5">
+            <SkillIntelligenceScene compact />
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 6 characters"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-blue-600"
-            />
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Role</label>
-              <select
-                value={roleSlug}
-                onChange={(e) => setRoleSlug(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white outline-none focus:border-blue-600"
-              >
-                <option value="statistical_officer">Statistical Officer</option>
-                <option value="department_admin">Department Administrator</option>
-                <option value="training_admin">Training Administrator</option>
-              </select>
+          <div className="space-y-2 text-xs text-slate-300">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+              <span>Zero fabricated scores — assessments drive real metrics</span>
             </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+              <span>Role-scoped access control and security audit trail</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Registration Form */}
+        <div className="lg:col-span-7 algox-card rounded-3xl p-7 sm:p-9">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-blue-700">
+            Officer Onboarding
+          </span>
+          <h1 className="text-2xl font-bold text-[#091e3a] mt-1">Create Your ALGOX Account</h1>
+          <p className="text-sm text-slate-600 mt-1 mb-6">
+            Start your baseline skill assessment and adaptive learning pathway.
+          </p>
+
+          {error && (
+            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4 text-sm">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Designation</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+              <input
+                type="text"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="e.g. Priya Nair"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-blue-600"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="priya.nair@example.org"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-blue-600"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Minimum 6 characters"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-blue-600"
+              />
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Role</label>
+                <select
+                  value={roleSlug}
+                  onChange={(e) => setRoleSlug(e.target.value)}
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white outline-none focus:border-blue-600"
+                >
+                  <option value="statistical_officer">Statistical Officer</option>
+                  <option value="department_admin">Department Administrator</option>
+                  <option value="training_admin">Training Administrator</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Designation</label>
+                <select
+                  value={designationId}
+                  onChange={(e) => setDesignationId(Number(e.target.value))}
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white outline-none focus:border-blue-600"
+                >
+                  {designations.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Department / Division</label>
               <select
-                value={designationId}
-                onChange={(e) => setDesignationId(Number(e.target.value))}
+                value={departmentId}
+                onChange={(e) => setDepartmentId(Number(e.target.value))}
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white outline-none focus:border-blue-600"
               >
-                {designations.map((d) => (
+                {departments.map((d) => (
                   <option key={d.id} value={d.id}>
-                    {d.title}
+                    {d.name} ({d.code})
                   </option>
                 ))}
               </select>
             </div>
-          </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Department / Division</label>
-            <select
-              value={departmentId}
-              onChange={(e) => setDepartmentId(Number(e.target.value))}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white outline-none focus:border-blue-600"
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#0d2344] to-blue-600 text-white font-semibold hover:brightness-110 shadow-md transition inline-flex items-center justify-center gap-2"
             >
-              {departments.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.name} ({d.code})
-                </option>
-              ))}
-            </select>
-          </div>
+              <span>{submitting ? "Creating Account..." : "Create Account & Continue"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition inline-flex items-center justify-center gap-2"
-          >
-            <span>{submitting ? "Creating Account..." : "Create Account & Continue"}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </form>
-
-        <p className="text-xs text-center text-slate-600 mt-5">
-          Already registered?{" "}
-          <Link href="/login" className="font-semibold text-blue-600 hover:underline">
-            Sign in here
-          </Link>
-        </p>
+          <p className="text-xs text-center text-slate-600 mt-5">
+            Already registered?{" "}
+            <Link href="/login" className="font-semibold text-blue-600 hover:underline">
+              Sign in here
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
 }
-

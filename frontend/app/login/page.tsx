@@ -2,10 +2,27 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { ArrowRight, KeyRound, Lock, Mail, ShieldAlert, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  KeyRound,
+  Lock,
+  Mail,
+  ShieldAlert,
+  Sparkles,
+} from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/components/AuthProvider";
+
+const SkillIntelligenceScene = dynamic(
+  () =>
+    import("@/components/three/SkillIntelligenceScene").then(
+      (mod) => mod.SkillIntelligenceScene
+    ),
+  { ssr: false }
+);
 
 interface DemoAccount {
   email: string;
@@ -106,21 +123,109 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f7fb] flex flex-col justify-center py-10 px-4">
-      <div className="max-w-5xl w-full mx-auto grid lg:grid-cols-12 gap-8 items-start">
-        {/* Left Login Form */}
-        <div className="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-lg p-7 sm:p-9">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center">
-              <Sparkles className="w-4 h-4" />
+    <div className="min-h-screen bg-[#f2f5fa] flex flex-col justify-center py-8 px-4">
+      <div className="max-w-6xl w-full mx-auto grid lg:grid-cols-12 gap-7 items-stretch">
+        {/* Left Executive 3D Portal & Demo Role Selector */}
+        <div className="lg:col-span-6 space-y-5 flex flex-col">
+          <div className="algox-executive-panel rounded-3xl p-6 text-white relative overflow-hidden">
+            <div className="flex items-center justify-between mb-3">
+              <Link href="/" className="inline-flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center algox-bevel-badge">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="font-bold text-lg text-white">ALGOX</span>
+                  <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-cyan-300">
+                    Enterprise Portal
+                  </span>
+                </div>
+              </Link>
+              <span className="text-[11px] font-semibold text-slate-300">SIH 2026 • PS 26101</span>
             </div>
-            <span className="font-bold text-lg text-[#0f2942]">ALGOX</span>
-          </Link>
 
-          <h1 className="text-2xl font-bold text-[#0f2942]">Sign in to ALGOX</h1>
-          <p className="text-sm text-slate-600 mt-1 mb-6">
-            Access your competency profile, adaptive pathways, and AI Mentor.
-          </p>
+            <div className="h-44 w-full rounded-2xl bg-[#050f1e]/80 border border-blue-400/15 overflow-hidden mb-4">
+              <SkillIntelligenceScene compact />
+            </div>
+
+            <h2 className="text-lg font-bold text-white">
+              Workforce Skill Intelligence &amp; Adaptive Learning
+            </h2>
+            <div className="grid grid-cols-2 gap-2.5 mt-3 text-xs text-slate-300">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                4-Tier RBAC Governance
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                RAG Grounded AI Mentor
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                Explainable Gap Scoring
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                iGOT Sandbox SSO Adapter
+              </span>
+            </div>
+          </div>
+
+          <div className="algox-card rounded-3xl p-6 flex-1">
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-start gap-3 mb-4">
+              <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div className="text-[11px] text-amber-900 leading-relaxed">
+                <strong>Demo Notice:</strong> Seeded <strong>demonstration accounts</strong>{" "}
+                (password: <code>AlgoX@2026</code>). Mock iGOT SSO does not represent live
+                government authentication.
+              </div>
+            </div>
+
+            <h2 className="font-bold text-sm text-[#091e3a] mb-1">
+              One-Click Demo Role Access
+            </h2>
+            <p className="text-xs text-slate-500 mb-3">
+              Evaluate every RBAC perspective for SIH 2026 judges.
+            </p>
+
+            <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+              {demoAccounts.map((acc) => (
+                <button
+                  key={acc.email}
+                  type="button"
+                  onClick={() => handleDemoSSO(acc.email)}
+                  className="w-full text-left p-3 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 transition flex items-center justify-between gap-3"
+                >
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-xs text-[#091e3a]">{acc.full_name}</span>
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                        Demo • {acc.role_name}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {acc.email} • {acc.designation}
+                    </div>
+                  </div>
+                  <span className="text-xs font-semibold text-blue-600 shrink-0">Sign in →</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Sign-In Form */}
+        <div className="lg:col-span-6 algox-card rounded-3xl p-7 sm:p-10 flex flex-col justify-center">
+          <div className="mb-6">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-blue-700">
+              Authorized Access
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#091e3a] mt-1">
+              Sign in to ALGOX
+            </h1>
+            <p className="text-sm text-slate-600 mt-1">
+              Access your competency profile, adaptive pathways, and AI Mentor.
+            </p>
+          </div>
 
           {error && (
             <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
@@ -171,9 +276,9 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition disabled:opacity-60 inline-flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#0d2344] to-blue-600 text-white font-semibold text-sm hover:brightness-110 shadow-md shadow-blue-900/15 transition disabled:opacity-60 inline-flex items-center justify-center gap-2"
             >
-              <span>{submitting ? "Signing in..." : "Sign In"}</span>
+              <span>{submitting ? "Signing in..." : "Sign In to Workspace"}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
@@ -194,65 +299,19 @@ export default function LoginPage() {
             <span>Continue with iGOT Karmayogi SSO (Mock Sandbox)</span>
           </button>
 
-          <p className="text-xs text-center text-slate-600 mt-5">
-            New user?{" "}
+          <p className="text-xs text-center text-slate-600 mt-6">
+            New officer or administrator?{" "}
             <Link href="/register" className="font-semibold text-blue-600 hover:underline">
               Create an account
             </Link>
           </p>
         </div>
-
-        {/* Right Seeded Demo Accounts Panel */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div className="text-xs text-amber-900 leading-relaxed">
-              <strong>Demo Environment Notice:</strong> The accounts below are seeded{" "}
-              <strong>demonstration accounts</strong> (password: <code>AlgoX@2026</code>). Mock
-              iGOT SSO simulates future government OIDC integration and does not represent live
-              government authentication.
-            </div>
-          </div>
-
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-            <h2 className="font-bold text-base text-[#0f2942] mb-1">
-              One-Click Demo Role Sign-In
-            </h2>
-            <p className="text-xs text-slate-500 mb-4">
-              Evaluate every RBAC perspective for SIH 2026 judges.
-            </p>
-
-            <div className="space-y-2.5">
-              {demoAccounts.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  onClick={() => handleDemoSSO(acc.email)}
-                  className="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition flex items-center justify-between gap-3"
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm text-[#0f2942]">{acc.full_name}</span>
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                        Demo • {acc.role_name}
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      {acc.email} • {acc.designation}
-                    </div>
-                  </div>
-                  <span className="text-xs font-semibold text-blue-600 shrink-0">Sign in →</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Password Reset Modal */}
       {showResetModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="algox-card rounded-2xl max-w-md w-full p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-lg">Reset Password (Demo)</h3>
               <button
@@ -306,4 +365,3 @@ export default function LoginPage() {
     </div>
   );
 }
-

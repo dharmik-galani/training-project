@@ -16,7 +16,6 @@ import {
   Menu,
   Moon,
   Search,
-  Settings,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -32,32 +31,37 @@ interface NavItem {
   label: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
+  section: "Workspace" | "Intelligence" | "Governance";
   roles?: string[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/dashboard", icon: Home },
-  { label: "My Learning", href: "/learning", icon: BookOpen },
-  { label: "Courses", href: "/recommendations", icon: Compass },
-  { label: "Skill Gap", href: "/skills", icon: Target },
-  { label: "Assessments", href: "/assessments", icon: Award },
-  { label: "AI Generator", href: "/assessments/generate", icon: FilePlus2 },
-  { label: "AI Mentor", href: "/ai-mentor", icon: Bot },
-  { label: "Future Skills", href: "/predictions", icon: TrendingUp },
-  { label: "Profile", href: "/profile", icon: UserCircle },
+  { label: "Executive Home", href: "/dashboard", icon: Home, section: "Workspace" },
+  { label: "My Learning", href: "/learning", icon: BookOpen, section: "Workspace" },
+  { label: "Course Catalog", href: "/recommendations", icon: Compass, section: "Workspace" },
+  { label: "Profile & Cadre", href: "/profile", icon: UserCircle, section: "Workspace" },
+  { label: "Skill Gap Matrix", href: "/skills", icon: Target, section: "Intelligence" },
+  { label: "Assessments", href: "/assessments", icon: Award, section: "Intelligence" },
+  { label: "AI Quiz Generator", href: "/assessments/generate", icon: FilePlus2, section: "Intelligence" },
+  { label: "AI Mentor", href: "/ai-mentor", icon: Bot, section: "Intelligence" },
+  { label: "Future Skills", href: "/predictions", icon: TrendingUp, section: "Intelligence" },
   {
     label: "Admin Analytics",
     href: "/admin",
     icon: BarChart3,
+    section: "Governance",
     roles: ["department_admin", "training_admin", "super_admin"],
   },
   {
     label: "Super Admin",
     href: "/admin/super",
     icon: ShieldCheck,
+    section: "Governance",
     roles: ["super_admin"],
   },
 ];
+
+const SECTIONS: Array<NavItem["section"]> = ["Workspace", "Intelligence", "Governance"];
 
 export function AppShell({
   children,
@@ -128,6 +132,13 @@ export function AppShell({
   );
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
+  const isNavActive = (item: NavItem) =>
+    pathname === item.href ||
+    (item.href !== "/dashboard" &&
+      item.href !== "/admin" &&
+      item.href !== "/assessments" &&
+      pathname.startsWith(item.href));
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
@@ -149,61 +160,67 @@ export function AppShell({
 
   return (
     <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-5 justify-between sticky top-0 h-screen">
+      {/* Executive Corporate Navy Sidebar */}
+      <aside className="hidden lg:flex lg:flex-col w-68 shrink-0 bg-[#071426] text-slate-200 border-r border-slate-800/90 px-4 py-5 justify-between sticky top-0 h-screen">
         <div className="space-y-6 overflow-y-auto pr-1">
           <Link href="/dashboard" className="flex items-center gap-3 px-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold algox-bevel-badge">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-lg tracking-tight leading-none">ALGOX</div>
-              <div className="text-[11px] font-medium text-[var(--text-secondary)] mt-0.5">
+              <div className="font-bold text-lg tracking-tight leading-none text-white">ALGOX</div>
+              <div className="text-[10px] font-semibold uppercase tracking-widest text-cyan-300 mt-1">
                 Skill Intelligence
               </div>
             </div>
           </Link>
 
-          <nav className="space-y-1">
-            {visibleNav.map((item) => {
-              const Icon = item.icon;
-              const active =
-                pathname === item.href ||
-                (item.href !== "/dashboard" &&
-                  item.href !== "/admin" &&
-                  item.href !== "/assessments" &&
-                  pathname.startsWith(item.href));
+          <nav className="space-y-5">
+            {SECTIONS.map((section) => {
+              const items = visibleNav.filter((i) => i.section === section);
+              if (items.length === 0) return null;
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                    active
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span>{item.label}</span>
-                </Link>
+                <div key={section} className="space-y-1">
+                  <div className="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                    {section}
+                  </div>
+                  {items.map((item) => {
+                    const Icon = item.icon;
+                    const active = isNavActive(item);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                          active
+                            ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-600/30"
+                            : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4 shrink-0" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
               );
             })}
           </nav>
         </div>
 
-        <div className="pt-4 space-y-3">
-          <div className="rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/50 dark:to-indigo-950/40 border border-blue-100 dark:border-blue-900 p-4">
-            <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300 font-semibold text-xs mb-1">
+        <div className="pt-4 space-y-3 border-t border-white/10">
+          <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+            <div className="flex items-center gap-2 text-cyan-300 font-semibold text-xs mb-1">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Continuous Growth</span>
             </div>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Small steps every day lead to big progress! Re-evaluate skills after each module.
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Re-evaluate competencies after each module to track verified gap reduction.
             </p>
           </div>
           <Link
             href="/"
-            className="block text-center text-xs font-medium text-[var(--text-secondary)] hover:text-blue-600"
+            className="block text-center text-xs font-medium text-slate-400 hover:text-cyan-300 transition"
           >
             View Public Overview
           </Link>
@@ -214,16 +231,16 @@ export function AppShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-900/50"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-72 max-w-[85vw] bg-[var(--bg-card)] h-full p-5 flex flex-col justify-between z-10 overflow-y-auto">
+          <aside className="relative w-72 max-w-[85vw] bg-[#071426] text-slate-200 h-full p-5 flex flex-col justify-between z-10 overflow-y-auto">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-bold text-lg">ALGOX</span>
+                <span className="font-bold text-lg text-white">ALGOX</span>
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-[var(--bg-subtle)]"
+                  className="p-1.5 rounded-lg hover:bg-white/10 text-white"
                   aria-label="Close navigation"
                 >
                   <X className="w-5 h-5" />
@@ -232,7 +249,7 @@ export function AppShell({
               <nav className="space-y-1">
                 {visibleNav.map((item) => {
                   const Icon = item.icon;
-                  const active = pathname === item.href;
+                  const active = isNavActive(item);
                   return (
                     <Link
                       key={item.href}
@@ -240,8 +257,8 @@ export function AppShell({
                       onClick={() => setMobileOpen(false)}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${
                         active
-                          ? "bg-blue-600 text-white"
-                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                          ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white"
+                          : "text-slate-300 hover:bg-white/10"
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -257,7 +274,7 @@ export function AppShell({
 
       {/* Main Content Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top Navbar */}
+        {/* Top Corporate Bar */}
         <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] algox-glass px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 flex-1 max-w-xl">
             <button
@@ -274,14 +291,14 @@ export function AppShell({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search courses, skills, or iGOT/NSSTA modules..."
-                className="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-[var(--bg-subtle)] border border-transparent focus:border-blue-500 focus:bg-[var(--bg-card)] outline-none transition"
+                className="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-[var(--bg-subtle)] border border-transparent focus:border-blue-600 focus:bg-[var(--bg-card)] outline-none transition"
               />
             </form>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
             {user.is_demo_account && (
-              <span className="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+              <span className="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 border border-amber-200/70">
                 Demo Mode ({user.role_name})
               </span>
             )}
@@ -356,7 +373,7 @@ export function AppShell({
               href="/profile"
               className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-xl hover:bg-[var(--bg-subtle)] transition"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white text-xs font-bold flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0d2344] to-blue-600 text-white text-xs font-bold flex items-center justify-center shadow-sm">
                 {initials}
               </div>
               <div className="hidden sm:block text-left">
@@ -383,4 +400,3 @@ export function AppShell({
     </div>
   );
 }
-
